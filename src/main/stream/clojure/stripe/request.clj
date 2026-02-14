@@ -14,10 +14,7 @@
     (string/lower-case)))
 
 (defn build-query-string [qp]
-  (->> qp
-    (map (fn [[k v]]
-           (str (name k) "=" (URLEncoder/encode (str v) "UTF-8"))))
-    (clojure.string/join "&")))
+  (throw (ex-info "nop" {})))
 
 (defonce ^HttpClient client
   (-> (HttpClient/newBuilder)
@@ -32,8 +29,7 @@
               url)
         request-builder (-> (HttpRequest/newBuilder)
                           (.uri (URI/create url))
-                          (.timeout (Duration/ofSeconds timeout))
-                          (.header "Content-Type" "application/json"))
+                          (.timeout (Duration/ofSeconds timeout)))
         request-builder (reduce (fn [req [k v]] (.header req k v)) request-builder headers)
         json-body (cond
                     (map? body) (json/write-str body)
@@ -47,7 +43,7 @@
                   (= method :put) (.PUT request-builder (HttpRequest$BodyPublishers/ofString json-body))
                   :else (throw (IllegalArgumentException. (str "Unsupported HTTP method: " method))))
         response (.send client (.build request) (HttpResponse$BodyHandlers/ofString))]
-    (prn :req-builder request-builder)
+    #_(prn :req-builder request-builder)
     (try
       {:status (.statusCode response)
        :body (if (= as :json)

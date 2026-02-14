@@ -11,8 +11,9 @@
 
   Example Usage:
     (create-billing-portal-sessions {})"
-  [{:keys []}]
-  (stripe-request :post {:endpoint "/v1/billing_portal/sessions"}))
+  [params]
+  (stripe-request :post (merge {:endpoint "/v1/billing_portal/sessions"}
+                               params)))
 
 (defn list-all-billing-portal-configurations
   "List portal configurations

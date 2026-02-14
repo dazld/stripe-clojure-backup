@@ -66,8 +66,9 @@
 
   Example Usage:
     (create-sessions {})"
-  [{:keys []}]
-  (stripe-request :post {:endpoint "/v1/checkout/sessions"}))
+  [params]
+  (stripe-request :post (merge {:endpoint "/v1/checkout/sessions"}
+                               params)))
 
 (defn list-all-sessions-session-line-items
   "Retrieve a Checkout Session's line items
